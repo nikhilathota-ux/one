@@ -1116,6 +1116,75 @@
                 font-size: 13px;
             }
         }
+
+
+        /* ===== Nature-inspired green refresh ===== */
+        :root {
+            --bg: #edf5ec;
+            --bg-card: #ffffff;
+            --primary: #173b2b;
+            --primary-light: #28563d;
+            --accent: #4f8b57;
+            --accent-light: #dcebd9;
+            --accent-dark: #356d43;
+            --muted: #627568;
+            --muted-light: #8da092;
+            --surface: #e3eee1;
+            --success: #27835a;
+            --warning: #e5c875;
+            --shadow: 0 8px 28px rgba(25, 68, 42, .09);
+            --shadow-hover: 0 16px 42px rgba(25, 68, 42, .16);
+        }
+        body {
+            background: linear-gradient(180deg, #eaf4e8 0%, #f5f8f1 45%, #e7f0e5 100%);
+        }
+        header { background: rgba(246, 251, 244, .9); border-bottom-color: rgba(31, 79, 47, .12); }
+        .brand .accent, .brand i { color: var(--accent); }
+        .hero {
+            min-height: 540px;
+            background: linear-gradient(90deg, rgba(8, 39, 23, .86), rgba(18, 67, 39, .48)),
+                url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+            box-shadow: 0 18px 48px rgba(17, 58, 32, .22);
+        }
+        .hero::before {
+            background: url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+            opacity: .18;
+        }
+        .hero .badge { background: rgba(217, 239, 211, .2); color: #e5f6dc; }
+        .btn-primary { background: #5c9b61; border-color: #5c9b61; }
+        .btn-primary:hover { background: #39794a; border-color: #39794a; }
+        .btn-secondary, .product-card .footer .add-btn { background: #204d35; }
+        .btn-secondary:hover, .product-card .footer .add-btn:hover { background: #39794a; }
+        .btn-outline { border-color: rgba(31, 79, 47, .25); }
+        .search-wrap:focus-within { border-color: #5c9b61; box-shadow: 0 0 0 4px rgba(92, 155, 97, .13); }
+        .cat-card { background: rgba(255,255,255,.92); }
+        .cat-card .icon-wrap { background: #e0efdc; color: #43804d; }
+        .cat-card:hover { border-color: #a9cda7; }
+        .product-card, .deal-wrap, .testimonial-card { border: 1px solid rgba(49, 100, 58, .09); }
+        .product-card .badge { background: #4f8b57; }
+        .product-card .footer .add-btn.added { background: #27835a; }
+        .deal-wrap { background: #f9fcf6; }
+        .deal-wrap .deal-content .tag { background: #dcebd9; color: #28563d; }
+        .timer-box { background: #204d35; }
+        .newsletter-wrap {
+            background: linear-gradient(115deg, rgba(15, 57, 34, .94), rgba(55, 111, 65, .9)),
+                url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+        footer { border-top-color: rgba(31, 79, 47, .12); }
+        .footer-grid .brand-col .socials a { background: #dcebd9; color: #28563d; }
+        .footer-grid .brand-col .socials a:hover { background: #4f8b57; }
+        .section-header .view-all { color: #39794a; }
+        .product-card .body .rating { color: #d69c2f; }
+        .nature-gallery { padding: 12px 0 4px; }
+        .nature-gallery-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 16px; }
+        .nature-tile { position: relative; min-height: 190px; overflow: hidden; border-radius: 18px; box-shadow: var(--shadow); }
+        .nature-tile img { width: 100%; height: 100%; min-height: 190px; object-fit: cover; transition: transform .5s ease; }
+        .nature-tile:hover img { transform: scale(1.06); }
+        .nature-tile::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(8, 35, 20, .72)); }
+        .nature-tile span { position: absolute; z-index: 1; left: 20px; bottom: 17px; color: white; font-weight: 700; font-size: 17px; }
+        @media (max-width: 768px) { .nature-gallery-grid { grid-template-columns: 1fr 1fr; } .nature-tile:first-child { grid-column: 1 / -1; } }
+        @media (max-width: 480px) { .nature-gallery-grid { gap: 10px; } .nature-tile, .nature-tile img { min-height: 145px; } .nature-tile span { left: 12px; bottom: 12px; font-size: 14px; } }
+
     </style>
 </head>
 
@@ -1191,6 +1260,24 @@
                 <div class="actions">
                     <button class="btn btn-primary" id="shopNow"><i class="fas fa-arrow-right"></i> Shop Now</button>
                     <button class="btn btn-ghost" id="exploreDeals"><i class="fas fa-clock"></i> Explore Deals</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NATURE-INSPIRED VISUAL GALLERY -->
+        <section class="nature-gallery" aria-label="Nature inspired collection imagery">
+            <div class="container nature-gallery-grid">
+                <div class="nature-tile">
+                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Peaceful green mountain lake" loading="lazy">
+                    <span>Inspired by the outdoors</span>
+                </div>
+                <div class="nature-tile">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85" alt="Sunlight through a green forest" loading="lazy">
+                    <span>Fresh finds</span>
+                </div>
+                <div class="nature-tile">
+                    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=85" alt="Golden sunlight over a green landscape" loading="lazy">
+                    <span>Live beautifully</span>
                 </div>
             </div>
         </section>
